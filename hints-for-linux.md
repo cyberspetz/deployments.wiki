@@ -1,3 +1,5 @@
+30 Handy Bash Shell Aliases For Linux / Unix / Mac OS X
+http://www.cyberciti.biz/tips/bash-aliases-mac-centos-linux-unix.html
 
 # file tree
 alias tree="find . -print | sed -e 's;[^/]*/;|____;g;s;____|; |;g'"

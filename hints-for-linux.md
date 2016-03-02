@@ -1,3 +1,27 @@
+
+# file tree
+alias tree="find . -print | sed -e 's;[^/]*/;|____;g;s;____|; |;g'"
+#turn screen off
+alias screenoff="xset dpms force off"
+# list folders by size in current directory
+alias usage="du -h --max-depth=1 | sort -rh"
+# e.g., up -> go up 1 directory
+# up 4 -> go up 4 directories
+up()
+{
+    dir=""
+    if [[ $1 =~ ^[0-9]+$ ]]; then
+        x=0
+        while [ $x -lt ${1:-1} ]; do
+            dir=${dir}../
+            x=$(($x+1))
+        done
+    else
+         dir=..
+    fi
+    cd "$dir";
+}
+
 # Setup htop
 
 #### enable EPEL6 by changing enabled=0 -> enabled=1

@@ -34,7 +34,8 @@ sudo yum install htop
 # Tomcat path
 Normally tomcat should start with specific command like this:
 
-`/usr/lib/jvm/java-1.8.0-openjdk/bin/java -classpath :/usr/share/tomcat7/bin/bootstrap.jar:/usr/share/tomcat7/bin/tomcat-juli.jar:/usr/share/java/commons-daemon.jar -Dcatalina.base=/usr/share/tomcat7 -Dcatalina.home=/usr/share/tomcat7 -Djava.endorsed.dirs= -Djava.io.tmpdir=/var/cache/tomcat7/temp -Djava.util.logging.config.file=/usr/share/tomcat7/conf/logging.properties -Djava.util.logging.manager=org.apache.juli.ClassLoaderLogManager org.apache.catalina.startup.Bootstrap start`
+sudo service tomcat7 stop
+sudo service tomcat7 start
 
 # Change Tomcat default heap memory usage
 `echo 'export CATALINA_OPTS="-Xms512M -Xmx1024M"' > /usr/share/tomcat7/bin/setenv.sh`
@@ -53,3 +54,10 @@ Normally tomcat should start with specific command like this:
 #Clean graphite directory
 find /opt/graphite/storage/whisper -type f -mtime +120 -name \*.wsp -delete
 find /opt/graphite/storage/whisper -depth -type d -empty -delete
+
+#Jenkins
+find /var/lib/jenkins/workspace/ -type f -mtime +120 -name \*.* -delete
+find /var/lib/jenkins/workspace/ -depth -type d -empty -delete
+
+#Find top 10 biggest folders in current folder
+du -hsx * | sort -rh | head -10

@@ -7,4 +7,14 @@ Cheatsheet:
 
 Commands:
 
-$? - status of last executed command e.g. if exit code was 2 it will show 2
+    $? - status of last executed command e.g. if exit code was 2 it will show 2
+
+Report line number error
+    #! /bin/bash
+
+    err_report() {
+        echo "Error on line $1"
+    }
+
+    trap 'err_report $LINENO' ERR
+    echo hello | grep foo  # This is line number 9

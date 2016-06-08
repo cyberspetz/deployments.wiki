@@ -65,3 +65,14 @@ Normally tomcat should start with specific command like this:
 
 ##Find top 10 biggest folders in current folder
     du -hsx * | sort -rh | head -10
+
+##Linux
+To find the largest 10 files (linux/bash):
+
+    find . -type f -print0 | xargs -0 du | sort -n | tail -10 | cut -f2 | xargs -I{} du -sh {}
+
+To find the largest 10 directories:
+
+    find . -type d -print0 | xargs -0 du | sort -n | tail -10 | cut -f2 | xargs -I{} du -sh {}
+
+Only difference is -type {d:f}.

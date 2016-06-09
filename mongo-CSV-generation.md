@@ -1,0 +1,1 @@
+    mongoexport --db lmmr --collection cms_venues --query '{"pms":{"$exists":true}}'  --type=csv --fields pms,name --out /opt/backups/pms.csv
